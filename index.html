@@ -1,262 +1,908 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manish Patidar | Portfolio</title>
-<style>
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Arial, sans-serif; }
-  html { scroll-behavior:smooth; }
-  body { background:#0f172a; color:#e2e8f0; overflow-x:hidden; }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manish Patidar — BCA Student &amp; Aspiring Developer</title>
+  <meta name="description" content="Portfolio of Manish Patidar, a BCA student at Mandsaur University building web applications, JavaScript tools, and C++ fundamentals. Seeking software internships.">
+  <meta name="author" content="Manish Patidar">
+  <meta name="theme-color" content="#0b0f14">
 
-  /* Animated gradient background */
-  body::before {
-    content:""; position:fixed; inset:0; z-index:-1;
-    background: linear-gradient(45deg,#0f172a,#1e1b4b,#082f49,#0f172a);
-    background-size:300% 300%;
-    animation: bgMove 14s ease infinite;
-  }
-  @keyframes bgMove {
-    0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%}
-  }
+  <!-- Open Graph / Social Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Manish Patidar — Portfolio">
+  <meta property="og:description" content="BCA Student at Mandsaur University building practical software with C, C++, HTML, CSS, and JavaScript.">
+  <meta property="og:image" content="assets/hero-visual.webp">
+  <meta name="twitter:card" content="summary_large_image">
 
-  /* Navbar */
-  nav {
-    position:sticky; top:0; z-index:10;
-    display:flex; justify-content:space-between; align-items:center;
-    padding:14px 24px;
-    background:rgba(15,23,42,.75); backdrop-filter:blur(12px);
-    border-bottom:1px solid rgba(56,189,248,.25);
-  }
-  nav .logo { font-weight:800; font-size:20px; color:#38bdf8; }
-  nav a { color:#cbd5e1; text-decoration:none; margin-left:18px; font-size:15px; transition:.3s; }
-  nav a:hover { color:#38bdf8; }
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  header { text-align:center; padding:70px 20px 50px; animation:fadeDown 1s ease both; }
-  @keyframes fadeDown { from{opacity:0; transform:translateY(-30px)} to{opacity:1; transform:none} }
+  <!-- Google Fonts with display=swap to keep text visible & avoid layout shift -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-  .avatar {
-    width:110px; height:110px; margin:0 auto 22px; border-radius:50%;
-    display:flex; align-items:center; justify-content:center;
-    font-size:44px; font-weight:800; color:#fff;
-    background:linear-gradient(135deg,#38bdf8,#a855f7);
-    box-shadow:0 0 0 5px rgba(56,189,248,.25), 0 15px 40px rgba(168,85,247,.45);
-    animation:floaty 3s ease-in-out infinite;
-  }
-  @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+  <!-- Preload primary hero WebP visual -->
+  <link rel="preload" as="image" href="assets/hero-visual.webp" imagesrcset="assets/hero-visual-sm.webp 480w, assets/hero-visual.webp 800w" imagesizes="(max-width: 720px) 320px, 420px" type="image/webp">
 
-  header h1 {
-    font-size:48px; font-weight:800;
-    background:linear-gradient(90deg,#38bdf8,#a855f7,#ec4899);
-    background-size:200% auto;
-    -webkit-background-clip:text; background-clip:text; color:transparent;
-    animation:shine 4s linear infinite;
-  }
-  @keyframes shine { to{background-position:200% center} }
-  header p { margin-top:12px; font-size:18px; color:#cbd5e1; }
-  #typing { color:#38bdf8; font-weight:700; min-height:26px; }
-  #typing::after { content:"|"; animation:blink .8s infinite; }
-  @keyframes blink { 50%{opacity:0} }
+  <!-- Prevent flash of wrong theme before CSS renders -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("mp-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
 
-  button {
-    background:linear-gradient(90deg,#38bdf8,#a855f7); color:#fff; border:none;
-    padding:13px 30px; border-radius:30px; font-size:16px; cursor:pointer;
-    margin-top:24px; font-weight:700; transition:.3s;
-    box-shadow:0 8px 25px rgba(56,189,248,.4);
-  }
-  button:hover { transform:translateY(-3px) scale(1.04); box-shadow:0 14px 32px rgba(168,85,247,.5); }
-
-  section { max-width:850px; margin:36px auto; padding:0 20px; opacity:0; transform:translateY(35px); transition:.8s ease; }
-  section.show { opacity:1; transform:none; }
-  h2 { color:#38bdf8; font-size:28px; margin-bottom:18px; }
-  h2::after { content:""; display:block; width:64px; height:4px; margin-top:8px; border-radius:4px; background:linear-gradient(90deg,#38bdf8,#a855f7); }
-  .about { line-height:1.8; color:#cbd5e1; font-size:16px; }
-
-  .skills { display:flex; flex-wrap:wrap; gap:12px; }
-  .skill {
-    background:rgba(30,41,59,.8); border:1px solid rgba(56,189,248,.35);
-    padding:11px 20px; border-radius:24px; font-size:15px; transition:.3s; cursor:default;
-  }
-  .skill:hover { background:linear-gradient(90deg,#38bdf8,#a855f7); color:#fff; transform:translateY(-4px); }
-
-  .card {
-    background:rgba(30,41,59,.65); backdrop-filter:blur(10px);
-    border:1px solid rgba(148,163,184,.2);
-    padding:22px; border-radius:16px; margin-bottom:16px; transition:.35s;
-  }
-  .card:hover { transform:translateY(-6px); border-color:#38bdf8; box-shadow:0 16px 36px rgba(0,0,0,.45); }
-  .card h3 { color:#f1f5f9; margin-bottom:8px; }
-  .card p { color:#94a3b8; line-height:1.65; }
-  .badge { display:inline-block; background:rgba(56,189,248,.15); color:#38bdf8; padding:4px 12px; border-radius:14px; font-size:13px; margin-bottom:10px; font-weight:700; }
-
-  a { color:#38bdf8; text-decoration:none; }
-  a:hover { text-decoration:underline; }
-  footer { text-align:center; padding:44px 20px; color:#64748b; }
-
-  @media (max-width:600px){
-    header h1{font-size:36px}
-    nav a{margin-left:10px; font-size:13px}
-  }
-</style>
+  <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body class="is-loading" aria-busy="true">
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-<nav>
-  <div class="logo">MP.</div>
-  <div>
-    <a href="#about">About</a>
-    <a href="#skills">Skills</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
+  <!-- Infinity Trace Loading Screen (fixed overlay, 0px CLS) -->
+  <div id="loader" class="loader-overlay" role="status" aria-live="polite" aria-label="Loading portfolio">
+    <div class="loader-content">
+      <svg class="infinity-svg" viewBox="0 0 180 84" width="180" height="84" aria-hidden="true">
+        <path
+          class="infinity-track"
+          pathLength="100"
+          d="M 90 42 C 110 14, 158 14, 158 42 C 158 70, 110 70, 90 42 C 70 14, 22 14, 22 42 C 22 70, 70 70, 90 42 Z"
+        />
+        <path
+          class="infinity-trace"
+          pathLength="100"
+          d="M 90 42 C 110 14, 158 14, 158 42 C 158 70, 110 70, 90 42 C 70 14, 22 14, 22 42 C 22 70, 70 70, 90 42 Z"
+        />
+        <path
+          class="infinity-trace-secondary"
+          pathLength="100"
+          d="M 90 42 C 110 14, 158 14, 158 42 C 158 70, 110 70, 90 42 C 70 14, 22 14, 22 42 C 22 70, 70 70, 90 42 Z"
+        />
+      </svg>
+      <div class="loader-meta">
+        <span class="loader-brand">Manish Patidar</span>
+        <span class="loader-status" id="loader-status">Preparing portfolio…</span>
+      </div>
+    </div>
   </div>
-</nav>
 
-<header>
-  <div class="avatar">M</div>
-  <h1>Manish Patidar</h1>
-  <p id="typing"></p>
-  <p>BCA Student | Mandsaur University, Mandsaur</p>
-  <button onclick="sayHello()">Say Hello 👋</button>
-  <p id="msg" style="margin-top:16px; color:#a5f3fc;"></p>
-</header>
-
-<section id="about">
-  <h2>About Me</h2>
-  <p class="about">
-    I am a BCA student at Mandsaur University with an interest in
-    software development, web technologies and artificial intelligence.
-    I am familiar with C, C++, HTML, CSS and JavaScript, and I am
-    building practical skills through continuous learning. I am
-    looking for an internship to gain hands-on experience and
-    contribute to real-world technology projects.
-  </p>
-</section>
-
-<section>
-  <h2>Education</h2>
-  <div class="card">
-    <span class="badge">Currently in 3rd Semester</span>
-    <h3>Bachelor of Computer Applications (BCA)</h3>
-    <p>Mandsaur University, Mandsaur</p>
-    <p>Semester 1 CGPA: 7.35 &nbsp;|&nbsp; Semester 2 CGPA: 6.80</p>
+  <!-- Fixed Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
   </div>
-  <div class="card">
-    <h3>Government Higher Secondary School, Kunchrod</h3>
-    <p>Class 12: 65% &nbsp;|&nbsp; Class 10: 72.4%</p>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Primary navigation">
+      <a href="#top" class="brand" data-nav-link>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/>
+          </svg>
+        </span>
+        <span>MP.</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about" class="nav-link" data-nav-link>About</a>
+        <a href="#projects" class="nav-link" data-nav-link>Projects</a>
+        <a href="#skills" class="nav-link" data-nav-link>Skills</a>
+        <a href="#education" class="nav-link" data-nav-link>Education</a>
+        <a href="#certificates" class="nav-link" data-nav-link>Certificates</a>
+        <a href="#contact" class="nav-link" data-nav-link>Contact</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn theme-btn" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <a href="#about" class="nav-link" data-nav-link>About</a>
+    <a href="#projects" class="nav-link" data-nav-link>Projects</a>
+    <a href="#skills" class="nav-link" data-nav-link>Skills</a>
+    <a href="#education" class="nav-link" data-nav-link>Education</a>
+    <a href="#certificates" class="nav-link" data-nav-link>Certificates</a>
+    <a href="#contact" class="nav-link" data-nav-link>Contact</a>
   </div>
-</section>
 
-<section id="skills">
-  <h2>My Skills</h2>
-  <div class="skills">
-    <span class="skill">C Programming</span>
-    <span class="skill">C++</span>
-    <span class="skill">HTML</span>
-    <span class="skill">CSS</span>
-    <span class="skill">JavaScript</span>
-    <span class="skill">GitHub</span>
-    <span class="skill">AI Tools</span>
-    <span class="skill">MS Office</span>
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero" aria-label="Introduction">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Mandsaur University &middot; BCA 3rd Semester</p>
+        <h1 class="hero-title">Manish Patidar</h1>
+        <p class="hero-role" aria-live="polite">
+          <span id="typing">Aspiring Full Stack Developer</span>
+          <span class="typing-cursor" aria-hidden="true"></span>
+        </p>
+        <p class="hero-description">
+          I build clean, responsive web experiences and strengthen my core in C, C++, and JavaScript. Currently looking for an internship where I can contribute to real-world products and keep growing every day.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary" data-nav-link>
+            View Projects
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"/>
+            </svg>
+          </a>
+          <button id="hello-btn" class="btn btn-secondary btn-hello" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 0 0-4 0v0M14 10V4a2 2 0 0 0-4 0v2M10 10.5V6a2 2 0 0 0-4 0v8"/>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+            </svg>
+            <span id="hello-label">Say Hello</span>
+            <span id="hello-count" class="btn-count">12</span>
+          </button>
+        </div>
+
+        <p id="hello-feedback" class="hero-feedback" aria-live="polite"></p>
+
+        <div class="hero-socials" aria-label="Social links">
+          <a class="icon-btn" href="https://github.com/manishpatidar091" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://www.linkedin.com/in/manishpatidar091" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+            </svg>
+          </a>
+          <a class="icon-btn" href="https://www.instagram.com/manishpatidar_91" target="_blank" rel="noopener noreferrer" aria-label="Instagram profile">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5"/>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <picture>
+            <source type="image/webp" srcset="assets/hero-visual-sm.webp 480w, assets/hero-visual.webp 800w" sizes="(max-width: 720px) 320px, 420px">
+            <img
+              src="assets/hero-visual.webp"
+              alt="Minimalist obsidian laptop beside a sculpted infinity loop on a dark desk"
+              width="800"
+              height="800"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            >
+          </picture>
+        </div>
+        <div class="hero-caption">
+          <span>WebP &middot; 29.4 KB</span>
+          <span>Mandsaur, India</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section reveal" aria-labelledby="about-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">01 / Profile</span>
+          <h2 id="about-heading" class="section-title">About Me</h2>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy">
+          <p>
+            I am a Bachelor of Computer Applications (BCA) student at Mandsaur University with a strong interest in software development, modern web technologies, and artificial intelligence.
+          </p>
+          <p>
+            I am familiar with C, C++, HTML, CSS, and JavaScript, and I focus on building practical skills through hands-on projects and consistent learning. Right now, I am looking for an internship opportunity where I can gain real-world experience and contribute meaningfully to a team.
+          </p>
+        </div>
+
+        <aside class="facts-panel" aria-label="Quick profile facts">
+          <div class="fact-row">
+            <span class="fact-label">Degree</span>
+            <span class="fact-value">BCA (3rd Semester)</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">University</span>
+            <span class="fact-value">Mandsaur University</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Focus</span>
+            <span class="fact-value">Web Dev &middot; C++ &middot; AI</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Credentials</span>
+            <span class="fact-value">4 Certificates</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Availability</span>
+            <span class="fact-value">Open to Internships</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section reveal" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">02 / Selected Work</span>
+          <h2 id="projects-heading" class="section-title">Projects</h2>
+          <p class="section-subtitle">Click any project to inspect details, or star it to save your appreciation right away.</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="javascript">JavaScript</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="web">Web</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-filter="cpp">C++</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid">
+        <!-- Project 1: PayGuard AI -->
+        <article class="project-card" data-category="javascript web" data-project-id="payguard">
+          <button class="project-media-btn" type="button" data-open-modal="payguard" aria-label="View details for PayGuard AI">
+            <div class="media-frame">
+              <img
+                class="lazy-img"
+                src="assets/project-payguard.webp"
+                alt="Minimalist frosted card and teal verification shield symbolizing PayGuard AI"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </button>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-category">JavaScript &middot; AI Tool</span>
+              <button class="like-btn" type="button" data-like-id="payguard" aria-label="Like PayGuard AI" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span data-like-count>18</span>
+              </button>
+            </div>
+            <h3 class="project-title">PayGuard AI</h3>
+            <p class="project-desc">AI-powered tool concept to detect fake payment screenshot receipts and verify transaction authenticity instantly.</p>
+            <div class="tag-row">
+              <span class="tag">JavaScript</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+            <div class="project-footer">
+              <button class="text-link" type="button" data-open-modal="payguard">
+                Details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="text-link text-link--muted" href="https://github.com/manishpatidar091/PayGuard-AI" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Portfolio Website -->
+        <article class="project-card" data-category="web javascript" data-project-id="portfolio">
+          <button class="project-media-btn" type="button" data-open-modal="portfolio" aria-label="View details for Personal Portfolio Website">
+            <div class="media-frame">
+              <img
+                class="lazy-img"
+                src="assets/project-portfolio.webp"
+                alt="Layered slate and frosted glass planes representing responsive web design"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </button>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-category">Web &middot; Performance</span>
+              <button class="like-btn" type="button" data-like-id="portfolio" aria-label="Like Personal Portfolio Website" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span data-like-count>14</span>
+              </button>
+            </div>
+            <h3 class="project-title">Personal Portfolio</h3>
+            <p class="project-desc">Upgraded responsive portfolio featuring an infinity-trace loader, WebP assets, lazy loading, smooth transitions, and optimistic UI.</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">WebP</span>
+            </div>
+            <div class="project-footer">
+              <button class="text-link" type="button" data-open-modal="portfolio">
+                Details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="text-link text-link--muted" href="https://github.com/manishpatidar091/Portfolio-" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: BCA2 Web Technology Labs -->
+        <article class="project-card" data-category="web" data-project-id="webtech">
+          <button class="project-media-btn" type="button" data-open-modal="webtech" aria-label="View details for BCA2 Web Technology Labs">
+            <div class="media-frame">
+              <img
+                class="lazy-img"
+                src="assets/project-webtech.webp"
+                alt="Architectural slate blocks and metallic code brackets representing web technology labs"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </button>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-category">Web &middot; Coursework</span>
+              <button class="like-btn" type="button" data-like-id="webtech" aria-label="Like BCA2 Web Technology Labs" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span data-like-count>9</span>
+              </button>
+            </div>
+            <h3 class="project-title">BCA2 Web Technology Labs</h3>
+            <p class="project-desc">Structured archive of 55 days of Semester II lectures, lab exercises, forms, Bootstrap, and JavaScript fundamentals.</p>
+            <div class="tag-row">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+            <div class="project-footer">
+              <button class="text-link" type="button" data-open-modal="webtech">
+                Details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="text-link text-link--muted" href="https://github.com/manishpatidar091/BCA2-WT-manish" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: C++ Programming Journey -->
+        <article class="project-card" data-category="cpp" data-project-id="cpp">
+          <button class="project-media-btn" type="button" data-open-modal="cpp" aria-label="View details for C++ Programming Journey">
+            <div class="media-frame">
+              <img
+                class="lazy-img"
+                src="assets/project-cpp.webp"
+                alt="Interconnected graphite geometric nodes forming a balanced binary tree pathway"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+          </button>
+          <div class="project-body">
+            <div class="project-meta">
+              <span class="project-category">C++ &middot; Fundamentals</span>
+              <button class="like-btn" type="button" data-like-id="cpp" aria-label="Like C++ Programming Journey" aria-pressed="false">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span data-like-count>11</span>
+              </button>
+            </div>
+            <h3 class="project-title">Programming Journey</h3>
+            <p class="project-desc">Ongoing repository tracking my daily C++ practice, logic-building exercises, and foundational problem solving.</p>
+            <div class="tag-row">
+              <span class="tag">C++</span>
+              <span class="tag">Logic Building</span>
+              <span class="tag">Git</span>
+            </div>
+            <div class="project-footer">
+              <button class="text-link" type="button" data-open-modal="cpp">
+                Details
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <a class="text-link text-link--muted" href="https://github.com/manishpatidar091/my-programming-journey" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Compact In-Progress Strip -->
+      <div class="wip-strip">
+        <div class="wip-info">
+          <span class="wip-label">Currently Building</span>
+          <h3 class="wip-title">Interactive Calculator App</h3>
+          <p class="wip-desc">Building a clean keyboard-friendly calculator using vanilla JavaScript with history support.</p>
+        </div>
+        <span class="tag">JavaScript &middot; Coming Soon</span>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section reveal" aria-labelledby="skills-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">03 / Capabilities</span>
+          <h2 id="skills-heading" class="section-title">Skills &amp; Strengths</h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Programming Languages</h3>
+          <div class="pill-list">
+            <span class="pill">C Programming</span>
+            <span class="pill">C++</span>
+            <span class="pill">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Web Technologies</h3>
+          <div class="pill-list">
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">Responsive Layout</span>
+            <span class="pill">Bootstrap</span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Tools &amp; Workflow</h3>
+          <div class="pill-list">
+            <span class="pill">GitHub</span>
+            <span class="pill">AI Tools</span>
+            <span class="pill">MS Office</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="traits-row">
+        <div class="skill-group">
+          <h3>Core Strengths</h3>
+          <div class="pill-list">
+            <span class="pill">Teamwork</span>
+            <span class="pill">Problem Solving</span>
+            <span class="pill">Quick Learner</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>Languages Spoken</h3>
+          <div class="pill-list">
+            <span class="pill">Hindi</span>
+            <span class="pill">English</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="section reveal" aria-labelledby="education-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">04 / Background</span>
+          <h2 id="education-heading" class="section-title">Education</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="item-badge">Currently in 3rd Semester</span>
+            <h3>Bachelor of Computer Applications (BCA)</h3>
+            <p>Mandsaur University, Mandsaur</p>
+            <p class="meta-line">Semester 1 CGPA: 7.35 &nbsp;&middot;&nbsp; Semester 2 CGPA: 6.80</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="item-badge">Schooling</span>
+            <h3>Government Higher Secondary School, Kunchrod</h3>
+            <p>Higher Secondary &amp; Secondary Education</p>
+            <p class="meta-line">Class 12: 65% &nbsp;&middot;&nbsp; Class 10: 72.4%</p>
+          </article>
+        </div>
+
+        <aside class="facts-panel" aria-label="Academic focus and highlights">
+          <div class="fact-row">
+            <span class="fact-label">Core Coursework</span>
+            <span class="fact-value">C, C++, Web Tech, DBMS</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Ambassador Roles</span>
+            <span class="fact-value">Google &middot; CampusCrew</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Hackathon</span>
+            <span class="fact-value">MU ANANT 1.0</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Workshop</span>
+            <span class="fact-value">AWS Cloud Basics</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Certificates & Workshops Section -->
+    <section id="certificates" class="section reveal" aria-labelledby="certificates-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">05 / Credentials</span>
+          <h2 id="certificates-heading" class="section-title">Certificates &amp; Workshops</h2>
+          <p class="section-subtitle">Click any certificate to inspect the full WebP image. All 4 certificates are optimized and lazy-loaded.</p>
+        </div>
+      </div>
+
+      <div class="certificates-grid">
+        <!-- Certificate 1: Google Student Ambassador Program 2026 -->
+        <article class="cert-card">
+          <button class="cert-media-btn" type="button" data-open-cert="google2026" aria-label="View full Google Student Ambassador Program certificate">
+            <div class="cert-frame">
+              <img
+                class="lazy-img"
+                src="assets/cert-google-2026.webp"
+                alt="Certificate of Participation awarded to Manish Patidar for My 2027: Make It Happen Night under Google Student Ambassador Program 2026"
+                width="1024"
+                height="739"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <span class="cert-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+              View full
+            </span>
+          </button>
+          <div class="cert-body">
+            <div class="cert-meta">
+              <span class="cert-issuer">Google Student Ambassador</span>
+              <span class="cert-date">19 Dec 2026</span>
+            </div>
+            <h3 class="cert-title">My 2027: Make It Happen Night</h3>
+            <p class="cert-desc">Product trial certificate for exploring Gemini to plan 2027 goals, creating a vision board with Nano Banana, and generating an original motivational track with Lyria.</p>
+            <div class="cert-footer">
+              <button class="text-link" type="button" data-open-cert="google2026">
+                Open Certificate
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <span class="tag">WebP &middot; 50 KB</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certificate 2: CampusCrew Ambassador -->
+        <article class="cert-card">
+          <button class="cert-media-btn cert-media-btn--dark" type="button" data-open-cert="campuscrew" aria-label="View full CampusCrew Ambassador certificate">
+            <div class="cert-frame">
+              <img
+                class="lazy-img"
+                src="assets/cert-campuscrew.webp"
+                alt="Certificate of Ambassadorship officially appointing Manish Patidar as CampusCrew Ambassador at Mandsaur University"
+                width="1024"
+                height="640"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <span class="cert-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+              View full
+            </span>
+          </button>
+          <div class="cert-body">
+            <div class="cert-meta">
+              <span class="cert-issuer">CampusCrew Program</span>
+              <span class="cert-date">Dec 2026 &middot; ID 105070</span>
+            </div>
+            <h3 class="cert-title">CampusCrew Ambassador</h3>
+            <p class="cert-desc">Officially appointed as a CampusCrew Ambassador at Mandsaur University, Mandsaur — driving campus outreach and student community programs.</p>
+            <div class="cert-footer">
+              <button class="text-link" type="button" data-open-cert="campuscrew">
+                Open Certificate
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <span class="tag">WebP &middot; 66 KB</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certificate 3: AWS Student Builder Group Workshop -->
+        <article class="cert-card">
+          <button class="cert-media-btn cert-media-btn--dark" type="button" data-open-cert="aws" aria-label="View full AWS Cloud Computing workshop certificate">
+            <div class="cert-frame">
+              <img
+                class="lazy-img"
+                src="assets/cert-aws.webp"
+                alt="Certificate awarded to Manish Patidar for participating in the Basics of Cloud Computing and AWS workshop by AWS Student Builder Group at Ujjain Engineering College"
+                width="1024"
+                height="686"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <span class="cert-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+              View full
+            </span>
+          </button>
+          <div class="cert-body">
+            <div class="cert-meta">
+              <span class="cert-issuer">AWS Student Builder Group</span>
+              <span class="cert-date">UEC Workshop</span>
+            </div>
+            <h3 class="cert-title">Basics of Cloud Computing &amp; AWS</h3>
+            <p class="cert-desc">Hands-on workshop covering core AWS building blocks: EC2 Compute, S3 Storage, RDS Database, IAM Security, Lambda Serverless, and VPC Networking.</p>
+            <div class="cert-footer">
+              <button class="text-link" type="button" data-open-cert="aws">
+                Open Certificate
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <span class="tag">WebP &middot; 33 KB</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Certificate 4: MU ANANT 1.0 -->
+        <article class="cert-card">
+          <button class="cert-media-btn" type="button" data-open-cert="anant" aria-label="View full MU ANANT 1.0 participation certificate">
+            <div class="cert-frame">
+              <img
+                class="lazy-img"
+                src="assets/cert-anant.webp"
+                alt="Certificate of Participation awarded to Manish for MU ANANT 1.0 at Mandsaur University"
+                width="992"
+                height="725"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+            <span class="cert-zoom-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35M11 8v6M8 11h6"/>
+              </svg>
+              View full
+            </span>
+          </button>
+          <div class="cert-body">
+            <div class="cert-meta">
+              <span class="cert-issuer">Mandsaur University</span>
+              <span class="cert-date">MU ANANT 1.0</span>
+            </div>
+            <h3 class="cert-title">MU ANANT 1.0 — Participation</h3>
+            <p class="cert-desc">Awarded by Mandsaur University &amp; Chancellor&apos;s Brigade for participating in MU ANANT 1.0 through creativity, innovation, collaboration, and problem-solving.</p>
+            <div class="cert-footer">
+              <button class="text-link" type="button" data-open-cert="anant">
+                Open Certificate
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+              <span class="tag">WebP &middot; 82 KB</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section reveal" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">06 / Get in Touch</span>
+          <h2 id="contact-heading" class="section-title">Contact</h2>
+          <p class="section-subtitle">Connect on GitHub or LinkedIn, or leave a quick note below using the instant optimistic UI form.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="social-cards">
+          <a class="social-card" href="https://github.com/manishpatidar091" target="_blank" rel="noopener noreferrer">
+            <div class="social-card__left">
+              <span class="social-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="social-card__title">GitHub</div>
+                <div class="social-card__handle">github.com/manishpatidar091</div>
+              </div>
+            </div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a class="social-card" href="https://www.linkedin.com/in/manishpatidar091" target="_blank" rel="noopener noreferrer">
+            <div class="social-card__left">
+              <span class="social-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="social-card__title">LinkedIn</div>
+                <div class="social-card__handle">linkedin.com/in/manishpatidar091</div>
+              </div>
+            </div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+
+          <a class="social-card" href="https://www.instagram.com/manishpatidar_91" target="_blank" rel="noopener noreferrer">
+            <div class="social-card__left">
+              <span class="social-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </span>
+              <div>
+                <div class="social-card__title">Instagram</div>
+                <div class="social-card__handle">@manishpatidar_91</div>
+              </div>
+            </div>
+            <span aria-hidden="true">&nearr;</span>
+          </a>
+        </div>
+
+        <div class="contact-form-card">
+          <h3>Leave a Quick Note</h3>
+          <p class="form-lead">Updates instantly with optimistic UI, syncs asynchronously, and supports safe retry if offline.</p>
+
+          <form id="contact-form" class="form-grid" novalidate>
+            <div class="field">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" name="name" type="text" placeholder="e.g. Aarav Sharma" required autocomplete="name">
+            </div>
+
+            <div class="field">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" placeholder="Say hi, share an internship opportunity, or leave feedback..." required></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="send-btn">
+                Send Note
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+                </svg>
+              </button>
+              <span class="form-note">Stored locally until a backend endpoint is added.</span>
+            </div>
+          </form>
+
+          <div class="messages-panel">
+            <div class="messages-panel__header">
+              <span class="messages-panel__title">Recent Notes</span>
+              <button id="clear-notes-btn" class="text-link text-link--muted" type="button" hidden>Clear</button>
+            </div>
+            <div id="messages-list" class="messages-list" aria-live="polite">
+              <p class="empty-messages">No notes yet. Send one above to see instant optimistic updates.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Made by Manish Patidar &middot; Mandsaur University</span>
+      <span>HTML &middot; CSS &middot; JavaScript &middot; WebP</span>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-media">
+        <img id="modal-img" alt="" width="960" height="540" decoding="async">
+        <button id="modal-close" class="icon-btn modal-close" type="button" aria-label="Close project details">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-content">
+        <span id="modal-category" class="project-category"></span>
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p id="modal-desc" class="modal-desc"></p>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+        <div id="modal-tags" class="tag-row"></div>
+        <div class="modal-actions">
+          <a id="modal-github" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            View on GitHub &nearr;
+          </a>
+          <button id="modal-like-btn" class="btn btn-secondary" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <span id="modal-like-label">Star</span>
+            <span id="modal-like-count" class="btn-count">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>Certifications &amp; Workshops</h2>
-  <div class="card">
-    <span class="badge">AWS Workshop</span>
-    <h3>Basics of Cloud Computing &amp; AWS</h3>
-    <p>Workshop by AWS Student Builder Group, Ujjain Engineering College.</p>
+  <!-- Certificate Lightbox Modal -->
+  <div id="cert-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-modal-title">
+    <div class="cert-dialog">
+      <div class="cert-dialog__media">
+        <img id="cert-modal-img" alt="" width="1024" height="739" decoding="async">
+        <button id="cert-modal-close" class="icon-btn modal-close" type="button" aria-label="Close certificate preview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="cert-dialog__content">
+        <div class="cert-dialog__meta">
+          <span id="cert-modal-issuer" class="cert-issuer"></span>
+          <span id="cert-modal-date" class="cert-date"></span>
+        </div>
+        <h3 id="cert-modal-title" class="modal-title"></h3>
+        <p id="cert-modal-desc" class="modal-desc"></p>
+        <p id="cert-modal-credit" class="cert-dialog__credit"></p>
+      </div>
+    </div>
   </div>
-</section>
 
-<section>
-  <h2>Achievements &amp; Activities</h2>
-  <div class="card">
-    <span class="badge">Hackathon</span>
-    <h3>Anant Hackathon</h3>
-    <p>Participated in the college-level Anant Hackathon.</p>
-  </div>
-</section>
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="icon-btn back-to-top" type="button" aria-label="Scroll back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
 
-<section id="projects">
-  <h2>My Projects</h2>
-  <div class="card">
-    <span class="badge">HTML • CSS • JavaScript</span>
-    <h3>Personal Portfolio Website</h3>
-    <p>This website itself is my first project, built using HTML, CSS and JavaScript with animations and responsive design.</p>
-  </div>
-  <div class="card">
-    <span class="badge">Coming Soon</span>
-    <h3>Calculator App</h3>
-    <p>I am currently building a calculator using JavaScript.</p>
-  </div>
-</section>
+  <!-- Fixed Toast Notification Stack (0px CLS) -->
+  <div id="toast-stack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-<section>
-  <h2>Strengths</h2>
-  <div class="skills">
-    <span class="skill">Teamwork</span>
-    <span class="skill">Problem Solving</span>
-    <span class="skill">Quick Learner</span>
-  </div>
-</section>
-
-<section>
-  <h2>Languages</h2>
-  <div class="skills">
-    <span class="skill">Hindi</span>
-    <span class="skill">English</span>
-  </div>
-</section>
-
-<section id="contact">
-  <h2>Contact</h2>
-  <div class="card">
-    <h3>GitHub</h3>
-    <p><a href="https://github.com/manishpatidar091" target="_blank">github.com/manishpatidar091</a></p>
-  </div>
-  <div class="card">
-    <h3>LinkedIn</h3>
-    <p><a href="https://www.linkedin.com/in/manishpatidar091" target="_blank">linkedin.com/in/manishpatidar091</a></p>
-  </div>
-<div class="card">
-<h3>Instagram</h3>
-<p><a href="https://www.instagram.com/manishpatidar_91" target="_blank">@manishpatidar_91</a></p>
-</div>
-</section>
-
-<footer>
-  <p>Made with ❤️ by Manish Patidar</p>
-</footer>
-
-<script>
-  function sayHello() {
-    document.getElementById("msg").innerText = "Hello! Thanks for visiting my portfolio.";
-  }
-
-  // Typing animation
-  const roles = ["Aspiring Full Stack Developer", "Frontend Developer", "BCA Student", "Quick Learner"];
-  let roleIndex = 0, charIndex = 0, deleting = false;
-  const typingEl = document.getElementById("typing");
-  function type() {
-    const word = roles[roleIndex];
-    typingEl.innerText = word.slice(0, charIndex);
-    if (!deleting) {
-      charIndex++;
-      if (charIndex > word.length) { deleting = true; setTimeout(type, 1400); return; }
-    } else {
-      charIndex--;
-      if (charIndex === 0) { deleting = false; roleIndex = (roleIndex + 1) % roles.length; }
-    }
-    setTimeout(type, deleting ? 45 : 95);
-  }
-  type();
-
-  // Scroll reveal animation
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("show"); });
-  }, { threshold: 0.12 });
-  document.querySelectorAll("section").forEach(s => observer.observe(s));
-</script>
+  <script src="js/app.js" defer></script>
 </body>
 </html>
